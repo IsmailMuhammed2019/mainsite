@@ -1,3 +1,4 @@
 export { AboutHero } from "./about-hero";
-export { ProductList } from "./product-list";
+export { OurWork } from "./our-work";
 export { QuoteBand } from "./quote-band";
+export { Team } from "./team";

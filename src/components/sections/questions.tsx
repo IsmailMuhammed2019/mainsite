@@ -11,7 +11,10 @@ export function Questions({ title, items }: QuestionsProps) {
           <details key={item.question} open={index === 0} className="group border-b border-lilac-divider">
             <summary className="flex list-none justify-between gap-5 py-5 text-question font-semibold">
               {item.question}
-              <span aria-hidden="true" className="text-name leading-none font-normal transition-[rotate] duration-240 group-open:rotate-45">
+              <span
+                aria-hidden="true"
+                className="text-name leading-none font-normal transition-[rotate] duration-240 group-open:rotate-45"
+              >
                 +
               </span>
             </summary>

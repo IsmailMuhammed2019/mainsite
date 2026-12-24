@@ -1,6 +1,6 @@
 import { HomeContactForm } from "@/components/forms";
-import { HomeHero, NextSteps, ProductSlider, Promises, ServiceExplorer } from "@/components/home";
-import { FormSection } from "@/components/sections";
+import { HomeHero, ProductSlider, ServiceExplorer } from "@/components/home";
+import { FormSection, NextSteps, Promises } from "@/components/sections";
 import { Section, TextLink } from "@/components/ui";
 import { PRODUCTS } from "@/constants/products";
 
@@ -30,7 +30,7 @@ export default function HomePage() {
         </TextLink>
       </Section>
 
-      <Promises />
+      <Promises link={{ label: "Meet the team", href: "/about" }} />
 
       <FormSection
         id="contact"

@@ -3,5 +3,5 @@ import type { SliceCreator, WaitlistSlice } from "@/types";
 
 export const createWaitlistSlice: SliceCreator<WaitlistSlice> = (_set, get) => ({
   joinWaitlist: (payload) =>
-    get().trackRequest(payload.source, () => waitlistService.join(payload), "Thank you. We have your details."),
+    get().trackRequest(payload.source, () => waitlistService.join(payload), "We have your details. We’ll write when VerifyNG is ready."),
 });

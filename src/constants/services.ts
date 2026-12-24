@@ -17,27 +17,20 @@ export const SERVICES: Service[] = [
     title: "Predictive analysis",
     summary: "Use your past records to estimate what comes next, such as demand, risk or cost.",
     description: "We use your past records to estimate what comes next, and we show how sure the estimate is.",
-    usefulWhen: [
-      "You need to plan stock, staff or cash ahead of time",
-      "You want to spot risk before it costs you",
-    ],
+    usefulWhen: ["You need to plan stock, staff or cash ahead of time", "You want to spot risk before it costs you"],
   },
   {
     id: ServiceId.MachineLearning,
     title: "Machine learning",
     summary: "Hand repetitive decisions to a model trained on your data, with your team in control.",
     description: "We train models on your own data to sort, flag or recommend, and your team keeps the final say.",
-    usefulWhen: [
-      "People spend hours on the same small decision",
-      "There is too much coming in to check by hand",
-    ],
+    usefulWhen: ["People spend hours on the same small decision", "There is too much coming in to check by hand"],
   },
   {
     id: ServiceId.Security,
     title: "Data security and governance",
     summary: "Control who can see what, keep records accurate and meet your compliance duties.",
-    description:
-      "We set rules for who can see what, keep records accurate and help you meet your compliance duties.",
+    description: "We set rules for who can see what, keep records accurate and help you meet your compliance duties.",
     usefulWhen: ["You hold personal or financial information", "You’re not sure who has access to what"],
   },
 ];

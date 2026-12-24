@@ -14,6 +14,8 @@ export type ButtonVariant = "primary" | "light" | "outline" | "send";
 export type ButtonSize = "regular" | "small";
 export type SectionTone = "mist" | "white";
 
+export type FormControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
 export type RequestMap = Partial<Record<FormId, RequestState>>;
 
 /** The whole store. Add a slice here and in src/store/index.ts to extend it. */

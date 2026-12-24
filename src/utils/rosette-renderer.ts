@@ -101,7 +101,10 @@ export function createRosetteRenderer(
 
   function draw() {
     if (!gl || !canvas.clientWidth) return;
-    const [red = 0, green = 0, blue = 0] = getComputedStyle(canvas).color.match(/[\d.]+/g)?.map(Number) ?? [];
+    const [red = 0, green = 0, blue = 0] =
+      getComputedStyle(canvas)
+        .color.match(/[\d.]+/g)
+        ?.map(Number) ?? [];
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(program);

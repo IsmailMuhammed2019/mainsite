@@ -16,8 +16,6 @@ export interface Product {
   pattern: PatternName;
   /** Bright colour, for ink backgrounds. */
   colorOnInk: string;
-  /** Darker colour, for mist and white backgrounds. */
-  colorOnLight: string;
   link?: NavLink;
 }
 

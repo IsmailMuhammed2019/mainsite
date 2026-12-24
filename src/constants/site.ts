@@ -1,4 +1,5 @@
 import type { ContactDetail, NavLink } from "@/types";
+import { isPlaceholder } from "@/utils/placeholder";
 
 export const SITE_NAME = "Quantum Space Dynamics";
 export const CONTACT_EMAIL = "contact@qsdynamics.com";
@@ -14,11 +15,15 @@ export const FOOTER_LINKS: NavLink[] = [...NAV_LINKS, { label: "Contact", href: 
 /** Text in [SQUARE BRACKETS] anywhere in src/constants is waiting for real details. */
 export const LEGAL_PLACEHOLDERS = ["[PRIVACY POLICY LINK]", "[TERMS LINK]"];
 
-export const REPLY_TIME = "[REPLY TIME]";
+/** Contact details appear as soon as their real values replace the brackets. */
+const REPLY = "[REPLY TIME]";
+export const REPLY_TIME = isPlaceholder(REPLY) ? undefined : REPLY;
 
-export const CONTACT_DETAILS: ContactDetail[] = [
+const ALL_DETAILS: ContactDetail[] = [
   { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   { label: "Phone", value: "[PHONE NUMBER]" },
   { label: "Office", value: "[STREET ADDRESS, CITY]" },
   { label: "Hours", value: "[OPENING HOURS]" },
 ];
+
+export const CONTACT_DETAILS = ALL_DETAILS.filter(({ value }) => !isPlaceholder(value));

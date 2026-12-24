@@ -1,7 +1,14 @@
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, SVGProps, TextareaHTMLAttributes } from "react";
+import type {
+  ButtonHTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  SVGProps,
+  TextareaHTMLAttributes,
+} from "react";
 import type { ButtonSize, ButtonVariant, RosetteBands, SectionTone } from "../aliases";
 import type { FormId, PatternName, ProductId, ServiceId, StepId } from "../enums";
-import type { NavLink, Option, Question, Quote, Row, Service, TeamMember } from "./content";
+import type { NavLink, Option, Question, Quote, Service, TeamMember } from "./content";
 
 export interface WithChildren {
   children: ReactNode;
@@ -16,7 +23,10 @@ export interface ButtonStyleProps extends WithClassName {
   size?: ButtonSize;
 }
 
-export interface ButtonProps extends ButtonStyleProps, Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> {}
+export interface ButtonProps extends ButtonStyleProps, Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> {
+  /** Shows a spinner and stops a second press. */
+  isLoading?: boolean;
+}
 
 export interface ButtonLinkProps extends ButtonStyleProps, WithChildren {
   href: string;
@@ -30,11 +40,15 @@ export interface TextLinkProps extends WithChildren, WithClassName {
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "id"> {
   id: string;
   label: string;
+  /** What to say when it is required and empty. */
+  requiredMessage?: string;
 }
 
 export interface TextAreaFieldProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id"> {
   id: string;
   label: string;
+  /** What to say when it is required and empty. */
+  requiredMessage?: string;
 }
 
 export interface SelectFieldProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "id" | "children"> {
@@ -46,6 +60,8 @@ export interface SelectFieldProps extends Omit<SelectHTMLAttributes<HTMLSelectEl
 export interface FieldShellProps extends WithChildren {
   id: string;
   label: string;
+  error?: string;
+  errorId?: string;
 }
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
@@ -57,10 +73,18 @@ export interface ChoiceGroupProps<Value extends string> {
   options: readonly Option<Value>[];
   value: Value;
   onChange: (value: Value) => void;
+  /** For a white card. The default is for ink. */
+  isOnWhite?: boolean;
 }
 
 export interface FormStatusProps {
   formId: FormId;
+}
+
+export interface FormSuccessProps extends WithClassName {
+  formId: FormId;
+  /** Label of the button that brings the form back. */
+  again: string;
 }
 
 export interface SectionProps extends WithChildren, WithClassName {
@@ -74,10 +98,6 @@ export interface PhotoSpaceProps extends WithClassName {
   label?: string;
 }
 
-export interface RuledRowsProps {
-  rows: readonly Row[];
-}
-
 export interface QuestionsProps {
   title: string;
   items: readonly Question[];
@@ -87,6 +107,10 @@ export interface ClosingSectionProps {
   title: string;
   text: string;
   action: NavLink;
+}
+
+export interface PromisesProps {
+  link?: NavLink;
 }
 
 export interface FormSectionProps extends WithChildren {

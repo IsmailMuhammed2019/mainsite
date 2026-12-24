@@ -1,25 +1,19 @@
 "use client";
 
-import type { SubmitEvent } from "react";
 import { Button, SelectField, TextAreaField, TextField } from "@/components/ui";
-import { INTEREST_OPTIONS } from "@/constants/forms";
-import { useFormRequest } from "@/hooks/use-form-request";
+import { FORM_CARD, INTEREST_OPTIONS, REQUIRED } from "@/constants/forms";
+import { useFormSubmit } from "@/hooks/use-form-submit";
 import { useAppStore } from "@/store";
 import { ContactTopic, FormId } from "@/types";
 import { getText } from "@/utils/form";
 import { FormStatus } from "./form-status";
+import { FormSuccess } from "./form-success";
 
 export function HomeContactForm() {
   const sendMessage = useAppStore((state) => state.sendMessage);
-  const { isLoading } = useFormRequest(FormId.HomeContact);
-
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
+  const { isLoading, isSuccess, formProps } = useFormSubmit(FormId.HomeContact, (data) => {
     const interest = INTEREST_OPTIONS.find((option) => option.value === data.get("interest"));
-
-    const sent = await sendMessage({
+    return sendMessage({
       source: FormId.HomeContact,
       topic: interest?.topic ?? ContactTopic.Project,
       product: interest?.product,
@@ -27,19 +21,36 @@ export function HomeContactForm() {
       email: getText(data, "email"),
       message: getText(data, "message"),
     });
-    if (sent) form.reset();
-  }
+  });
+
+  if (isSuccess) return <FormSuccess formId={FormId.HomeContact} again="Send another message" className={FORM_CARD} />;
 
   return (
-    <form onSubmit={handleSubmit} className="form-card flex flex-col gap-4.5 rounded-panel bg-white p-8 text-ink">
-      <TextField id="home-name" name="name" label="Name" autoComplete="name" required />
-      <TextField id="home-email" name="email" type="email" label="Email address" autoComplete="email" required />
+    <form {...formProps} className={FORM_CARD}>
+      <TextField id="home-name" name="name" label="Name" autoComplete="name" required requiredMessage={REQUIRED.name} />
+      <TextField
+        id="home-email"
+        name="email"
+        type="email"
+        label="Email address"
+        autoComplete="email"
+        placeholder="you@example.com"
+        required
+        requiredMessage={REQUIRED.email}
+      />
       <SelectField id="home-interest" name="interest" label="I’m interested in" options={INTEREST_OPTIONS} />
-      <TextAreaField id="home-message" name="message" label="Message" rows={4} required />
-      <Button type="submit" variant="send" disabled={isLoading}>
+      <TextAreaField
+        id="home-message"
+        name="message"
+        label="Message"
+        rows={4}
+        required
+        requiredMessage={REQUIRED.message}
+      />
+      <FormStatus formId={FormId.HomeContact} />
+      <Button type="submit" variant="send" isLoading={isLoading}>
         Send message
       </Button>
-      <FormStatus formId={FormId.HomeContact} />
     </form>
   );
 }

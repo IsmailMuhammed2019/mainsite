@@ -22,3 +22,14 @@ export const WAITLIST_OPTIONS: Option<WaitlistInterest>[] = [
   { value: WaitlistInterest.Organisation, label: "Using VerifyNG in my organisation" },
   { value: WaitlistInterest.Partnership, label: "A partnership" },
 ];
+
+/** Shown when a required field is left empty. */
+export const REQUIRED = {
+  name: "Enter your name",
+  email: "Enter your email address, so we can reply",
+  message: "Write a few words, so we know how to help",
+} as const;
+
+/** The white card forms sit on. */
+export const FORM_CARD =
+  "form-card flex flex-col gap-5 rounded-panel bg-white p-6 text-ink shadow-[0_50px_90px_-30px_rgb(0_0_0/0.7)] tablet:p-9";

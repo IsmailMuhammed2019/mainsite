@@ -1,8 +1,9 @@
 import { WaveBand } from "@/components/patterns";
 import { TextLink } from "@/components/ui";
 import { PROMISES } from "@/constants/about";
+import type { PromisesProps } from "@/types";
 
-export function Promises() {
+export function Promises({ link }: PromisesProps) {
   return (
     <section className="on-dark bg-violet text-white">
       <WaveBand />
@@ -18,9 +19,11 @@ export function Promises() {
             </div>
           ))}
         </div>
-        <TextLink href="/about" className="mt-10 text-white hover:text-lilac-pale">
-          Meet the team
-        </TextLink>
+        {link && (
+          <TextLink href={link.href} className="mt-10 text-white hover:text-lilac-pale">
+            {link.label}
+          </TextLink>
+        )}
       </div>
     </section>
   );

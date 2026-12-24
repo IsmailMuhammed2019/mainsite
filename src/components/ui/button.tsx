@@ -25,8 +25,24 @@ function buttonStyles({ variant = "primary", size = "regular", className }: Butt
   );
 }
 
-export function Button({ variant, size, className, type = "button", ...props }: ButtonProps) {
-  return <button type={type} className={buttonStyles({ variant, size, className })} {...props} />;
+export function Button({ variant, size, className, type = "button", isLoading, children, ...props }: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={buttonStyles({ variant, size, className })}
+      disabled={isLoading}
+      aria-busy={isLoading}
+      {...props}
+    >
+      {isLoading && (
+        <span
+          aria-hidden="true"
+          className="mr-2.5 size-4.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+        />
+      )}
+      {children}
+    </button>
+  );
 }
 
 export function ButtonLink({ variant, size, className, ...props }: ButtonLinkProps) {

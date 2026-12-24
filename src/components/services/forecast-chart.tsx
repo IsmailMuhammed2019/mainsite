@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { getForecastPaths } from "@/utils/forecast";
 
 /** A small chart people can change. The figures are made up and labelled as an example. */
@@ -43,7 +44,8 @@ export function ForecastChart() {
           max={12}
           value={months}
           onChange={(event) => setMonths(Number(event.target.value))}
-          className="h-11 w-full accent-lilac"
+          style={{ "--fill": `${((months - 1) / 11) * 100}%` } as CSSProperties}
+          className="range h-11 w-full"
         />
         <p className="text-lilac-pale">Example data. The further ahead you look, the wider the likely range.</p>
       </div>

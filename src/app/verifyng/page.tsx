@@ -6,8 +6,7 @@ import { VERIFYNG_QUESTIONS } from "@/constants/verifyng";
 
 export const metadata: Metadata = {
   title: { absolute: "VerifyNG: one identity check for banks, schools and licences" },
-  description:
-    "VerifyNG compares a live photo with your government ID, then gives you a token as proof. Coming soon.",
+  description: "VerifyNG compares a live photo with your government ID, then gives you a token as proof. Coming soon.",
 };
 
 export default function VerifyngPage() {

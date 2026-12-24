@@ -13,7 +13,6 @@ const ALL_PRODUCTS: Product[] = [
     status: "Coming soon to iPhone and Android",
     pattern: PatternName.Verifyng,
     colorOnInk: "var(--color-verified-on-ink)",
-    colorOnLight: "var(--color-verified)",
     link: { label: "See how VerifyNG works", href: "/verifyng" },
   },
   {
@@ -24,7 +23,6 @@ const ALL_PRODUCTS: Product[] = [
     status: "Coming soon",
     pattern: PatternName.ProductTwo,
     colorOnInk: "var(--color-product-two-on-ink)",
-    colorOnLight: "var(--color-product-two)",
   },
   {
     id: ProductId.AppThree,
@@ -34,7 +32,6 @@ const ALL_PRODUCTS: Product[] = [
     status: "Coming soon",
     pattern: PatternName.ProductThree,
     colorOnInk: "var(--color-product-three-on-ink)",
-    colorOnLight: "var(--color-product-three)",
   },
 ];
 
