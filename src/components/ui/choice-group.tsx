@@ -19,7 +19,7 @@ export function ChoiceGroup<Value extends string>({ label, options, value, onCha
             type="button"
             aria-pressed={option.value === value}
             onClick={() => onChange(option.value)}
-            className="min-h-12 flex-[1_1_90px] rounded-control border-[1.5px] border-lilac-strong px-2 py-1 text-label font-semibold text-white aria-pressed:bg-white aria-pressed:text-ink"
+            className="min-h-12 flex-[1_1_90px] rounded-control border-[1.5px] border-lilac-strong px-2 py-1 text-label font-semibold text-white transition-[scale,background-color,color] active:scale-97 aria-pressed:bg-white aria-pressed:text-ink"
           >
             {option.label}
           </button>

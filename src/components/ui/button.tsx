@@ -16,7 +16,8 @@ const SIZES: Record<ButtonSize, string> = {
 function buttonStyles({ variant = "primary", size = "regular", className }: ButtonStyleProps) {
   return cn(
     "inline-flex items-center justify-center rounded-control font-semibold whitespace-nowrap",
-    "disabled:cursor-wait disabled:opacity-70",
+    "transition-[scale,background-color,color] active:scale-97",
+    "disabled:cursor-wait disabled:opacity-70 disabled:active:scale-100",
     VARIANTS[variant],
     SIZES[size],
     className,

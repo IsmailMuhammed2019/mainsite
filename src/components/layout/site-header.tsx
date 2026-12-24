@@ -29,7 +29,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               aria-current={isCurrent(link.href) ? "page" : undefined}
-              className="border-b-3 border-transparent py-2.5 aria-[current]:border-violet"
+              className="border-b-3 border-transparent py-2.5 transition-colors aria-[current]:border-violet"
             >
               {link.label}
             </Link>

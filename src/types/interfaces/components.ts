@@ -132,6 +132,6 @@ export interface PatternPathProps extends Omit<SVGProps<SVGPathElement>, "d" | "
 }
 
 export interface LargeRosetteProps extends WithClassName {
-  /** Rosettes behind a panel are hidden on phones. */
+  /** Rosettes behind a panel are hidden on narrower windows, so they never run behind words. */
   hideOnPhone?: boolean;
 }

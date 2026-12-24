@@ -54,7 +54,7 @@ export function IdentityCheck() {
           ref={lines}
           fill="none"
           strokeWidth={0.75}
-          className={isDone ? "stroke-verified-on-ink" : "stroke-lilac-strong"}
+          className={isDone ? "stroke-verified-on-ink" : "animate-turn stroke-lilac-strong"}
         />
         <circle r={60} className="fill-ink" />
         <g fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round">
@@ -63,15 +63,17 @@ export function IdentityCheck() {
         </g>
         {isDone && (
           <g transform="translate(44 40)">
-            <circle r={19} className="fill-verified-on-ink" />
-            <path
-              d="M-8 0 L-2 7 L9 -6"
-              fill="none"
-              className="stroke-ink"
-              strokeWidth={4}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <g className="animate-done">
+              <circle r={19} className="fill-verified-on-ink" />
+              <path
+                d="M-8 0 L-2 7 L9 -6"
+                fill="none"
+                className="stroke-ink"
+                strokeWidth={4}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
           </g>
         )}
       </svg>

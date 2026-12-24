@@ -9,9 +9,15 @@ export function LargeRosette({ className, hideOnPhone = true }: LargeRosetteProp
     <svg
       aria-hidden="true"
       viewBox="-500 -500 1000 1000"
-      className={cn("pointer-events-none absolute max-w-none", hideOnPhone && "hidden tablet:block", className)}
+      className={cn("pointer-events-none absolute max-w-none", hideOnPhone && "hidden split:block", className)}
     >
-      <PatternPath name={PatternName.RosetteLarge} stroke="currentColor" strokeWidth={1} opacity={0.6} />
+      <PatternPath
+        name={PatternName.RosetteLarge}
+        className="animate-settle"
+        stroke="currentColor"
+        strokeWidth={1}
+        opacity={0.6}
+      />
     </svg>
   );
 }

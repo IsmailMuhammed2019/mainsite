@@ -2,7 +2,7 @@ import type { CheckboxProps, FieldShellProps, SelectFieldProps, TextAreaFieldPro
 import { cn } from "@/utils/cn";
 
 const CONTROL =
-  "w-full rounded-control border-[1.5px] border-violet-border bg-white px-3.5 text-body text-ink placeholder:text-muted placeholder:opacity-100";
+  "w-full rounded-control border-[1.5px] border-violet-border bg-white px-3.5 text-body text-ink transition-colors placeholder:text-muted placeholder:opacity-100";
 
 function FieldShell({ id, label, children }: FieldShellProps) {
   return (

@@ -9,7 +9,11 @@ export function FormStatus({ formId }: FormStatusProps) {
 
   return (
     <p role="status" className="min-h-6.25 text-label">
-      {message}
+      {message && (
+        <span key={message} className="block animate-arrive">
+          {message}
+        </span>
+      )}
     </p>
   );
 }

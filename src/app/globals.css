@@ -28,6 +28,40 @@
 
   --container-page: 1240px;
   --breakpoint-tablet: 761px;
+  --breakpoint-split: 1260px; /* from here large patterns clear the text beside them */
+
+  /* Motion. Every movement answers a person or shows real work. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease-out);
+  --animate-settle: settle 900ms var(--ease-out); /* a large pattern, once per page */
+  --animate-turn: turn 6000ms linear infinite; /* only while work is in progress */
+  --animate-done: done 400ms var(--ease-out); /* the one important result */
+  --animate-arrive: arrive 240ms var(--ease-out);
+
+  @keyframes settle {
+    from {
+      rotate: -14deg;
+      opacity: 0;
+    }
+  }
+  @keyframes turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes done {
+    from {
+      scale: 0.8;
+      opacity: 0;
+    }
+  }
+  @keyframes arrive {
+    from {
+      translate: 0 12px;
+      opacity: 0;
+    }
+  }
 
   --text-display: clamp(42px, 5.2vw, 74px);
   --text-display--line-height: 1.02;
@@ -73,7 +107,7 @@
     @apply bg-mist font-sans text-body text-ink;
   }
   a {
-    @apply text-violet hover:text-ink;
+    @apply text-violet transition-colors hover:text-ink;
   }
   button:not(:disabled),
   summary {
@@ -93,10 +127,53 @@
   summary::-webkit-details-marker {
     display: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  /* Answers unfold and fold. Browsers without this open them at once. */
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 160ms var(--ease-out),
+      opacity 160ms var(--ease-out),
+      content-visibility 160ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition-duration: 240ms;
+  }
+}
+
+/* Page changes: see src/app/template.tsx. */
+::view-transition-old(.page) {
+  animation: 160ms var(--ease-out) both page-out;
+}
+::view-transition-new(.page) {
+  animation: 240ms var(--ease-out) both arrive;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* People who ask for less motion see the finished state straight away. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  details::details-content,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
