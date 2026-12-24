@@ -13,7 +13,12 @@ export const NAV_LINKS: NavLink[] = [
 export const FOOTER_LINKS: NavLink[] = [...NAV_LINKS, { label: "Contact", href: "/contact" }];
 
 /** Text in [SQUARE BRACKETS] anywhere in src/constants is waiting for real details. */
-export const LEGAL_PLACEHOLDERS = ["[PRIVACY POLICY LINK]", "[TERMS LINK]"];
+const ALL_LEGAL_LINKS: NavLink[] = [
+  { label: "Privacy policy", href: "[PRIVACY POLICY LINK]" },
+  { label: "Terms", href: "[TERMS LINK]" },
+];
+
+export const LEGAL_LINKS = ALL_LEGAL_LINKS.filter(({ href }) => !isPlaceholder(href));
 
 /** Contact details appear as soon as their real values replace the brackets. */
 const REPLY = "[REPLY TIME]";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MotionToggle } from "@/components/ui";
-import { CONTACT_EMAIL, FOOTER_LINKS, LEGAL_PLACEHOLDERS, SITE_NAME } from "@/constants/site";
+import { CONTACT_EMAIL, FOOTER_LINKS, LEGAL_LINKS, SITE_NAME } from "@/constants/site";
 
 export function SiteFooter() {
   return (
@@ -17,8 +17,10 @@ export function SiteFooter() {
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
             {CONTACT_EMAIL}
           </a>
-          {LEGAL_PLACEHOLDERS.map((text) => (
-            <span key={text}>{text}</span>
+          {LEGAL_LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="underline">
+              {link.label}
+            </a>
           ))}
           <MotionToggle />
           <span>© 2026 {SITE_NAME}</span>
