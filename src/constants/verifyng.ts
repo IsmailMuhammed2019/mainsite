@@ -1,5 +1,6 @@
 import { StepId } from "@/types";
 import type { IdentityExample, Question, Step } from "@/types";
+import { isPlaceholder } from "@/utils/placeholder";
 
 /** Made-up tokens. The demo is labelled "Example only". */
 export const IDENTITY_EXAMPLES: IdentityExample[] = [
@@ -26,14 +27,17 @@ export const VERIFYNG_STEPS: Step[] = [
   },
 ];
 
-export const VERIFYNG_QUESTIONS: Question[] = [
+/** Questions appear once a real answer replaces the brackets. */
+const ALL_QUESTIONS: Question[] = [
   {
     question: "When can I use VerifyNG?",
-    answer: "[LAUNCH DATE]. People on the waitlist will be among the first to use it.",
+    answer: "[LAUNCH DATE, AND THAT PEOPLE ON THE WAITLIST WILL BE AMONG THE FIRST TO USE IT]",
   },
-  { question: "Which IDs can I use?", answer: "Government-issued photo ID. [LIST OF ACCEPTED IDS]" },
+  { question: "Which IDs can I use?", answer: "Government-issued photo ID." },
   {
     question: "What happens to my photo and ID?",
     answer: "[WHAT YOU STORE, FOR HOW LONG, AND HOW TO DELETE IT]",
   },
 ];
+
+export const VERIFYNG_QUESTIONS = ALL_QUESTIONS.filter(({ answer }) => !isPlaceholder(answer));
