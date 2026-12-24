@@ -14,10 +14,12 @@ export default function ServicesPage() {
     <>
       <ServicesHero />
 
-      <Section tone="white" className="py-8">
-        {SERVICES.map((service) => (
-          <ServiceRow key={service.id} service={service} />
-        ))}
+      <Section tone="white" className="py-26">
+        <div className="flex flex-col gap-6">
+          {SERVICES.map((service, index) => (
+            <ServiceRow key={service.id} service={service} index={index} />
+          ))}
+        </div>
       </Section>
 
       <Questions title="Questions we hear a lot" items={SERVICE_QUESTIONS} />

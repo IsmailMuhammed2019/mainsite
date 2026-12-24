@@ -159,6 +159,38 @@
   --text-label--line-height: 1.55;
 }
 
+/* The header's height, for what sits under or beside it. */
+:root {
+  --header-height: 77px;
+}
+
+/*
+ * Laptops get the whole design at 80%, so a full section fits on screen.
+ * Small text stops at 14px, where a straight 80% would be hard to read.
+ * Phones, tablets and large monitors keep the full size.
+ */
+@media (1024px <= width < 1600px) {
+  :root {
+    --header-height: 64px;
+    --spacing: 0.2rem;
+    --container-page: 992px;
+    --radius-panel: 16px;
+    --text-display: clamp(34px, 5.2vw, 59px);
+    --text-closing: clamp(29px, 4.4vw, 50px);
+    --text-heading: clamp(26px, 3.6vw, 40px);
+    --text-quote: clamp(22px, 3.4vw, 37px);
+    --text-subheading: 29px;
+    --text-token-code: 26px;
+    --text-name: 21px;
+    --text-row-title: 19px;
+    --text-question: 17px;
+    --text-lead: 17px;
+    --text-body-large: 16px;
+    --text-body: 15px;
+    --text-label: 14px;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-archivo), Arial, sans-serif;
   --font-wide: var(--font-archivo-wide), var(--font-archivo), Arial, sans-serif;
@@ -167,7 +199,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px; /* clears the sticky header */
+    scroll-padding-top: calc(var(--header-height) + 11px); /* clears the sticky header */
   }
   body {
     @apply bg-mist font-sans text-body text-ink;
@@ -273,4 +305,12 @@
   width: 100%;
   max-width: calc(var(--container-page) + 48px); /* the 24px sides sit outside the content */
   padding-inline: 24px;
+}
+
+/* Panels that pile up as you scroll. Only where a whole panel fits under the header. */
+@utility stack-panel {
+  @media ((width >= 761px) and (height >= 740px)) or ((1024px <= width < 1600px) and (height >= 620px)) {
+    position: sticky;
+    top: calc(var(--header-height) + 18px + var(--index) * 16px);
+  }
 }

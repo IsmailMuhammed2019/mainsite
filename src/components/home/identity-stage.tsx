@@ -89,7 +89,7 @@ export function IdentityStage() {
             </svg>
             Verified
           </p>
-          <p className="mt-1 font-wide text-[clamp(26px,3vw,38px)] leading-tight font-bold whitespace-nowrap tabular-nums">
+          <p className="mt-1 font-wide text-name tablet:text-subheading font-bold whitespace-nowrap tabular-nums">
             {TOKEN}
           </p>
           <p className="text-label text-lilac-pale">Example only</p>

@@ -9,7 +9,7 @@ const REASSURANCES = [
 
 export function HomeHero() {
   return (
-    <section className="on-dark flex min-h-[min(880px,calc(100svh-77px))] flex-col bg-ink text-white">
+    <section className="on-dark flex min-h-[min(calc(var(--spacing)*220),calc(100svh-var(--header-height)))] flex-col bg-ink text-white">
       <div className="relative flex flex-1 items-center overflow-hidden">
         <div
           aria-hidden="true"
@@ -18,7 +18,7 @@ export function HomeHero() {
         <div className="page-width relative">
           <div className="grid items-center gap-x-16 gap-y-10 py-14 tablet:grid-cols-2">
             <div className="flex flex-col items-start gap-7">
-              <h1 className="animate-rise font-wide text-[clamp(40px,5.4vw,76px)] leading-[1.02] font-bold tracking-[-0.02em] text-balance">
+              <h1 className="animate-rise font-wide text-display font-bold text-balance">
                 We build AI apps, and the data systems behind them
               </h1>
               <p className="max-w-122.5 animate-rise text-lead text-lilac-pale [animation-delay:120ms]">

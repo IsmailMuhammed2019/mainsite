@@ -73,7 +73,7 @@ export function ProductSlider() {
         }}
       >
         <div className="relative h-75 tablet:order-last tablet:h-auto" aria-hidden="true">
-          <div className="absolute top-1/2 left-1/2 size-74 -translate-1/2 tablet:left-[56%] tablet:size-[min(42vw,510px)]">
+          <div className="absolute top-1/2 left-1/2 size-74 -translate-1/2 tablet:left-[56%] tablet:size-[min(42vw,calc(var(--spacing)*128))]">
             <div className="size-full transition-colors duration-700" style={{ color: PRODUCTS[active]?.colorOnInk }}>
               <LiveRosette patterns={PATTERNS} active={active} lineWidth={1} className="size-full" />
             </div>

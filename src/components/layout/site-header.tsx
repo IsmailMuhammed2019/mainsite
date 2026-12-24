@@ -17,7 +17,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-lilac-pale bg-white max-tablet:static">
       <div className="page-width flex flex-wrap items-center justify-between gap-x-5 py-3.5 max-tablet:pb-1.5">
         <Link href="/" className="flex flex-1 items-center gap-3 leading-[1.15] font-bold text-ink tablet:flex-none">
-          <Image src="/images/logo.png" alt="" width={40} height={39} priority />
+          <Image src="/images/logo.png" alt="" width={40} height={39} className="h-auto w-10" priority />
           <span>{SITE_NAME}</span>
         </Link>
         <nav

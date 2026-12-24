@@ -18,7 +18,7 @@ export function VerifyngHero() {
           <WaitlistEmailForm />
         </div>
         <div className="relative w-full max-w-130 justify-self-center">
-          <LargeRosette className="top-[calc(50%-450px)] left-[calc(50%-355px)] size-225 text-violet-border" />
+          <LargeRosette className="top-[calc(50%-var(--spacing)*112.5)] left-[calc(50%-var(--spacing)*88.75)] size-225 text-violet-border" />
           <IdentityCheck />
         </div>
       </div>

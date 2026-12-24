@@ -111,6 +111,8 @@ export interface ProductIconProps {
 
 export interface ServiceRowProps {
   service: Service;
+  /** Its place in the stack, from 0. */
+  index: number;
 }
 
 export interface ServiceDrawingProps {
