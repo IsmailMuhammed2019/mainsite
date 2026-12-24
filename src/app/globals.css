@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Tokens from the Quantum Space Dynamics design system. */
+@theme {
+  --color-ink: #24124f;
+  --color-violet: #4b358b;
+  --color-violet-soft: #6b56ae;
+  --color-violet-border: #7a64bd;
+  --color-violet-line: #8e78cf;
+  --color-lilac-strong: #a593dc;
+  --color-lilac: #b9a8ea;
+  --color-lilac-divider: #c6bae6;
+  --color-lilac-pale: #d9d1ee;
+  --color-photo-space: #d9cff2;
+  --color-photo-space-light: #e3dbf5;
+  --color-mist: #f2effb;
+  --color-muted: #6a6088;
+  --color-verified: #1f7a35;
+  --color-verified-on-ink: #7fdb97;
+  --color-product-two: #0f7286;
+  --color-product-two-on-ink: #79d3e6;
+  --color-product-three: #b26a00;
+  --color-product-three-on-ink: #f4c465;
+
+  --radius-control: 4px;
+  --radius-photo: 8px;
+  --radius-panel: 20px;
+
+  --container-page: 1240px;
+  --breakpoint-tablet: 761px;
+
+  --text-display: clamp(42px, 5.2vw, 74px);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-closing: clamp(36px, 4.4vw, 62px);
+  --text-closing--line-height: 1.04;
+  --text-closing--letter-spacing: -0.02em;
+  --text-heading: clamp(32px, 3.6vw, 50px);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.015em;
+  --text-quote: clamp(28px, 3.4vw, 46px);
+  --text-quote--line-height: 1.18;
+  --text-subheading: 36px;
+  --text-subheading--line-height: 1.12;
+  --text-token-code: 32px;
+  --text-token-code--line-height: 1.2;
+  --text-name: 26px;
+  --text-name--line-height: 1.2;
+  --text-row-title: 24px;
+  --text-row-title--line-height: 1.25;
+  --text-question: 21px;
+  --text-question--line-height: 1.3;
+  --text-lead: 21px;
+  --text-lead--line-height: 1.5;
+  --text-body-large: 20px;
+  --text-body-large--line-height: 1.55;
+  --text-body: 18px;
+  --text-body--line-height: 1.55;
+  --text-label: 16px;
+  --text-label--line-height: 1.55;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-wide: var(--font-archivo-wide), var(--font-archivo), Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-mist font-sans text-body text-ink;
+  }
+  a {
+    @apply text-violet hover:text-ink;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-verified);
+    outline-offset: 3px;
+  }
+  /* Green on ink and violet is too dark to see, so the outline turns white there. */
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+  .on-dark .form-card :focus-visible {
+    outline-color: var(--color-verified);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Columns that stack when there isn't room for both. */
+@utility columns-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
+
+@utility page-width {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-page) + 48px); /* the 24px sides sit outside the content */
+  padding-inline: 24px;
+}
