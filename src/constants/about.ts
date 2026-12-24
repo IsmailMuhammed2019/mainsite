@@ -7,10 +7,9 @@ const BIO = "[TWO SENTENCES: background, and what they lead]";
 const ALL_MEMBERS: TeamMember[] = [
   {
     id: "didi-hart",
-    name: "Dr. Didi Hart",
+    name: "Didi Hart",
     role: "Founder and CEO",
     bio: BIO,
-    photo: "/images/team/didi-hart.jpg",
   },
   { id: "member-2", name: "[NAME]", role: "[ROLE]", bio: BIO },
   { id: "member-3", name: "[NAME]", role: "[ROLE]", bio: BIO },
