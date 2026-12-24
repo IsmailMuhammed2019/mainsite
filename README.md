@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quantum Space Dynamics website
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router), TypeScript, Tailwind CSS and Zustand.
 
 ```bash
+npm install
+cp .env.example .env.local   # then set NEXT_PUBLIC_API_BASE_URL
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before you push: `npm run lint`, `npm run typecheck` and `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Folder | What goes in it |
+| --- | --- |
+| `src/app` | Pages, layout, fonts and `globals.css` (design tokens) |
+| `src/components` | `ui` for building blocks, `patterns`, `layout`, `sections` and `forms` for shared parts, then one folder per page |
+| `src/constants` | All page content |
+| `src/services` | All API calls. `http` holds the reusable fetch client |
+| `src/store` | The Zustand store, one file per slice |
+| `src/hooks` | Shared React hooks |
+| `src/types` | Every type, interface and enum |
+| `src/utils` | Pure helper functions |
+| `src/config` | Environment variables |
 
-## Learn More
+Data flows one way: component → store action → service → `httpClient`.
+ESLint fails if UI code imports a service, if anything outside
+`src/services/http` calls `fetch`, or if a type, interface or enum is
+declared outside `src/types`.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding an API call
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Add the path to `src/services/endpoints.ts` and the payload interface to `src/types/interfaces/api.ts`.
+2. Add a `*.service.ts` file that uses `httpClient`.
+3. Add a slice in `src/store/slices` that calls the service, add its interface to `AppStore` in `src/types/aliases`, and spread it in `src/store/index.ts`.
+4. Use it with `useAppStore((state) => state.yourAction)`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For a second API, call `createHttpClient({ baseUrl })` again.
 
-## Deploy on Vercel
+## Forms
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The forms send JSON to these paths under `NEXT_PUBLIC_API_BASE_URL`. Any 2xx
+response counts as success. The API must allow requests from the site's origin.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `POST /contact`: `ContactPayload`
+- `POST /waitlist`: `WaitlistPayload`
+
+## Before launch
+
+Text in `[SQUARE BRACKETS]` is waiting for real details. List what is left with:
+
+```bash
+grep -rn "\[[A-Z]" src/constants
+```
