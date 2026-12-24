@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MotionToggle } from "@/components/ui";
 import { CONTACT_EMAIL, FOOTER_LINKS, LEGAL_PLACEHOLDERS, SITE_NAME } from "@/constants/site";
 
 export function SiteFooter() {
@@ -19,6 +20,7 @@ export function SiteFooter() {
           {LEGAL_PLACEHOLDERS.map((text) => (
             <span key={text}>{text}</span>
           ))}
+          <MotionToggle />
           <span>© 2026 {SITE_NAME}</span>
         </div>
       </div>

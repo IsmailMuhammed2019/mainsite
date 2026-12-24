@@ -5,7 +5,7 @@ import { cn } from "@/utils/cn";
 export function Section({ id, tone = "mist", className, children }: SectionProps) {
   return (
     <section id={id} className={cn(tone === "white" && "border-y border-lilac-pale bg-white")}>
-      <div className={cn("page-width", className)}>{children}</div>
+      <div className={cn("page-width reveal-children", className)}>{children}</div>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import type { AppStore } from "@/types";
 import { createContactSlice } from "./slices/contact.slice";
+import { createMotionSlice } from "./slices/motion.slice";
 import { createRequestSlice } from "./slices/request.slice";
 import { createWaitlistSlice } from "./slices/waitlist.slice";
 
@@ -15,6 +16,7 @@ export const useAppStore = create<AppStore>()(
       ...createRequestSlice(...args),
       ...createContactSlice(...args),
       ...createWaitlistSlice(...args),
+      ...createMotionSlice(...args),
     }),
     { name: "qsd", enabled: process.env.NODE_ENV === "development" },
   ),

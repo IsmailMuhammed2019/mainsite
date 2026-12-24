@@ -17,17 +17,19 @@ export function ForecastChart() {
         className="h-auto w-full"
       >
         <path d="M24 246 H456" className="stroke-violet-soft" strokeWidth={1.5} />
-        <path d={range} className="fill-violet-soft" />
+        <path d={range} className="animate-fade fill-violet-soft [animation-delay:1100ms]" />
         <g fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
-          <path d={past} />
-          <path d={ahead} strokeDasharray="1 9" />
+          <path d={past} pathLength={1} strokeDasharray={1} className="animate-draw" />
+          <path d={ahead} strokeDasharray="1 9" className="animate-fade [animation-delay:1100ms]" />
         </g>
         <path d="M240 30 V246" className="stroke-lilac-strong" strokeWidth={1.5} />
         <g className="fill-lilac-pale" fontSize={16}>
           <text x={232} y={24} textAnchor="end">
             Past
           </text>
-          <text x={248} y={24}>Forecast</text>
+          <text x={248} y={24}>
+            Forecast
+          </text>
         </g>
       </svg>
       <div className="flex w-full flex-col gap-1 text-label">

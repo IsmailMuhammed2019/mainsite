@@ -39,7 +39,7 @@ export function WaitlistEmailForm() {
             required
           />
         </div>
-        <Button type="submit" disabled={isLoading}>
+        <Button type="submit" variant="light" disabled={isLoading}>
           Join the waitlist
         </Button>
       </div>

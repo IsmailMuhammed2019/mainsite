@@ -6,3 +6,5 @@ export { ProductDot } from "./product-dot";
 export { RuledRows } from "./ruled-rows";
 export { Section } from "./section";
 export { TextLink } from "./text-link";
+export { MotionToggle } from "./motion-toggle";
+export { WhenSeen } from "./when-seen";

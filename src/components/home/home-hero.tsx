@@ -1,58 +1,49 @@
-import { LargeRosette, PatternPath } from "@/components/patterns";
-import { ButtonLink, ProductDot, TextLink } from "@/components/ui";
-import { PRODUCTS } from "@/constants/products";
+import { ButtonLink } from "@/components/ui";
+import { IdentityStage } from "./identity-stage";
 
-/** Where each product's pattern sits, in the same order as PRODUCTS. */
-const POSITIONS = ["translate(230 114) scale(0.7)", "translate(148 254) scale(0.7)", "translate(312 254) scale(0.7)"];
+const REASSURANCES = [
+  "10 years of experience in AI and big data",
+  "No technical brief needed to start",
+  "When a simpler answer will do, we’ll say so",
+];
 
 export function HomeHero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="page-width relative columns-split items-center gap-16 pt-21 pb-26">
-        <div className="relative z-1 flex flex-col gap-6.5">
-          <h1 className="font-wide text-display font-bold text-balance">
-            We build AI apps, and the data systems behind them
-          </h1>
-          <p className="max-w-122.5 text-lead">
-            Quantum Space Dynamics makes its own products for everyday problems, starting with proving who you are. We
-            also build AI and data systems for other businesses.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <ButtonLink href="#products">See our products</ButtonLink>
-            <TextLink href="/contact">Talk to us about a project</TextLink>
+    <section className="on-dark flex min-h-[min(880px,calc(100svh-77px))] flex-col bg-ink text-white">
+      <div className="relative flex flex-1 items-center overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_38%,var(--color-violet),transparent_62%)]"
+        />
+        <div className="page-width relative">
+          <div className="grid items-center gap-x-16 gap-y-10 py-14 tablet:grid-cols-2">
+            <div className="flex flex-col items-start gap-7">
+              <h1 className="animate-rise font-wide text-[clamp(40px,5.4vw,76px)] leading-[1.02] font-bold tracking-[-0.02em] text-balance">
+                We build AI apps, and the data systems behind them
+              </h1>
+              <p className="max-w-122.5 animate-rise text-lead text-lilac-pale [animation-delay:120ms]">
+                Quantum Space Dynamics makes its own products for everyday problems, starting with proving who you are.
+                We also build AI and data systems for other businesses.
+              </p>
+              <div className="flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
+                <ButtonLink variant="light" href="/contact">
+                  Talk to us about a project
+                </ButtonLink>
+                <ButtonLink variant="outline" href="#products">
+                  See our products
+                </ButtonLink>
+              </div>
+            </div>
+            <IdentityStage />
           </div>
         </div>
-
-        <div className="relative w-full max-w-130 justify-self-center">
-          <LargeRosette className="top-[calc(50%-450px)] left-[calc(50%-355px)] size-225 text-violet-line" />
-          <div className="on-dark relative flex flex-col gap-5.5 rounded-panel bg-ink p-7 text-white">
-            <svg
-              role="img"
-              aria-label="Three interlocking line patterns, one for each product"
-              viewBox="0 0 460 372"
-              className="h-auto w-full"
-            >
-              {PRODUCTS.map((product, index) => (
-                <g key={product.id} transform={POSITIONS[index]}>
-                  <PatternPath name={product.pattern} stroke={product.colorOnInk} strokeWidth={1} />
-                </g>
-              ))}
-            </svg>
-            <ul className="border-t border-violet-soft">
-              {PRODUCTS.map((product) => (
-                <li key={product.id} className="border-b border-violet-soft">
-                  <a
-                    href={`#${product.id}`}
-                    className="flex items-center gap-3.5 py-3 text-[19px] font-semibold text-white hover:text-lilac-pale"
-                  >
-                    <ProductDot color={product.colorOnInk} />
-                    {product.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      </div>
+      <div className="page-width">
+        <ul className="grid gap-x-10 gap-y-3 border-t border-violet-soft py-6 font-semibold tablet:grid-cols-3">
+          {REASSURANCES.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

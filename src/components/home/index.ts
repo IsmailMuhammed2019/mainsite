@@ -1,3 +1,5 @@
 export { HomeHero } from "./home-hero";
-export { ProductRow } from "./product-row";
-export { TeamPreview } from "./team-preview";
+export { NextSteps } from "./next-steps";
+export { ProductSlider } from "./product-slider";
+export { Promises } from "./promises";
+export { ServiceExplorer } from "./service-explorer";

@@ -38,6 +38,15 @@
   --animate-turn: turn 6000ms linear infinite; /* only while work is in progress */
   --animate-done: done 400ms var(--ease-out); /* the one important result */
   --animate-arrive: arrive 240ms var(--ease-out);
+  --animate-rise: rise 900ms var(--ease-out) backwards; /* hero, on load */
+  --animate-scan: scan 800ms ease-in-out 700ms 3 alternate both, vanish 300ms 3100ms forwards;
+  --animate-gather: gather 1100ms var(--ease-out) both; /* scattered dots become a chart */
+  --animate-draw: draw 1200ms ease-in-out both; /* needs pathLength={1} */
+  --animate-fade: fade 700ms ease-out both;
+  --animate-flow: flow 1400ms linear infinite;
+  --animate-orbit: turn 40000ms linear infinite;
+  --animate-unroll: unroll 1800ms var(--ease-out) both;
+  --animate-progress: progress 7000ms linear both; /* its end moves the slider on */
 
   @keyframes settle {
     from {
@@ -48,6 +57,62 @@
   @keyframes turn {
     to {
       rotate: 360deg;
+    }
+  }
+  @keyframes rise {
+    from {
+      translate: 0 28px;
+      opacity: 0;
+    }
+  }
+  @keyframes scan {
+    from {
+      top: 4%;
+    }
+    to {
+      top: 94%;
+    }
+  }
+  @keyframes vanish {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes gather {
+    from {
+      translate: var(--from-x) var(--from-y);
+      opacity: 0.3;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
+  @keyframes unroll {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes progress {
+    from {
+      scale: 0 1;
     }
   }
   @keyframes done {
@@ -102,6 +167,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* clears the sticky header */
   }
   body {
     @apply bg-mist font-sans text-body text-ink;
@@ -160,6 +226,12 @@
   }
 }
 
+/* The "Pause motion" button, and drawings that wait until they are on screen. */
+[data-motion-paused] *,
+[data-seen="false"] * {
+  animation-play-state: paused !important;
+}
+
 /* People who ask for less motion see the finished state straight away. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -174,6 +246,19 @@
   ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Children rise into place as they scroll in. Without support they are simply there. */
+@utility reveal-children {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      & > * {
+        animation: rise linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0px entry 220px;
+      }
+    }
   }
 }
 

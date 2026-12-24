@@ -22,3 +22,9 @@ export interface ContactSlice {
 export interface WaitlistSlice {
   joinWaitlist: (payload: WaitlistPayload) => Promise<boolean>;
 }
+
+/** Whether the visitor has paused decorative motion. */
+export interface MotionSlice {
+  isMotionPaused: boolean;
+  toggleMotion: () => void;
+}

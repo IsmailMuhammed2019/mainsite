@@ -1,8 +1,9 @@
 import { PatternName, ProductId } from "@/types";
 import type { Product } from "@/types";
+import { isPlaceholder } from "@/utils/placeholder";
 
 /** The colours, patterns and icons of the second and third apps are temporary. */
-export const PRODUCTS: Product[] = [
+const ALL_PRODUCTS: Product[] = [
   {
     id: ProductId.Verifyng,
     name: "VerifyNG",
@@ -36,3 +37,6 @@ export const PRODUCTS: Product[] = [
     colorOnLight: "var(--color-product-three)",
   },
 ];
+
+/** An app appears across the site as soon as it has a real name. */
+export const PRODUCTS = ALL_PRODUCTS.filter(({ name }) => !isPlaceholder(name));

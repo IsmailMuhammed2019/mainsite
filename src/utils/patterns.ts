@@ -1,7 +1,7 @@
-import { PatternName } from "@/types";
-import type { RosetteBand } from "@/types";
+import { PatternName, ProductId } from "@/types";
+import type { RosetteBands } from "@/types";
 
-function rosette(bands: readonly RosetteBand[]): string {
+function rosette(bands: RosetteBands): string {
   let d = "";
   for (const [radius, height, waves, lines] of bands) {
     for (let line = 0; line < lines; line++) {
@@ -34,30 +34,54 @@ function tangleToOrder(): string {
       const progress = Math.min(1, Math.max(0, (x - 260) / 760));
       const eased = progress * progress * (3 - 2 * progress);
       const wild =
-        150 +
-        62 * Math.sin(x / (58 + line * 2.1) + line * 1.9) +
-        48 * Math.sin(x / (97 - line * 1.3) + line * 0.8);
+        150 + 62 * Math.sin(x / (58 + line * 2.1) + line * 1.9) + 48 * Math.sin(x / (97 - line * 1.3) + line * 0.8);
       d += `${x ? "L" : "M"}${x} ${(wild * (1 - eased) + (35 + line * 10) * eased).toFixed(1)}`;
     }
   }
   return d;
 }
 
-/** A product's own pattern. Change the waves and lines to make a new one. */
-export function productPattern(waves: number, lines = 12): string {
-  return rosette([
+/** A product's own bands. Change the waves and lines to make a new one. */
+export function productBands(waves: number, lines = 12): RosetteBands {
+  return [
     [124, 30, waves, lines],
     [84, 14, waves * 2, Math.max(4, Math.round(lines / 2))],
-  ]);
+  ];
 }
 
+export const LARGE_ROSETTE: RosetteBands = [
+  [440, 52, 18, 12],
+  [345, 62, 12, 14],
+  [235, 58, 9, 12],
+];
+
+export const PRODUCT_BANDS: Record<ProductId, RosetteBands> = {
+  [ProductId.Verifyng]: productBands(12),
+  [ProductId.AppTwo]: [
+    [124, 30, 7, 14],
+    [84, 14, 14, 8],
+  ],
+  [ProductId.AppThree]: [
+    [124, 30, 20, 8],
+    [84, 14, 30, 5],
+  ],
+};
+
 const PATTERNS: Record<PatternName, () => string> = {
-  [PatternName.RosetteLarge]: () => rosette([[440, 52, 18, 12], [345, 62, 12, 14], [235, 58, 9, 12]]),
-  [PatternName.RosetteSmall]: () => rosette([[122, 30, 12, 8], [78, 16, 12, 5]]),
-  [PatternName.Ring]: () => rosette([[124, 30, 16, 9], [84, 14, 24, 5]]),
-  [PatternName.Verifyng]: () => productPattern(12),
-  [PatternName.ProductTwo]: () => rosette([[124, 30, 7, 14], [84, 14, 14, 8]]),
-  [PatternName.ProductThree]: () => rosette([[124, 30, 20, 8], [84, 14, 30, 5]]),
+  [PatternName.RosetteLarge]: () => rosette(LARGE_ROSETTE),
+  [PatternName.RosetteSmall]: () =>
+    rosette([
+      [122, 30, 12, 8],
+      [78, 16, 12, 5],
+    ]),
+  [PatternName.Ring]: () =>
+    rosette([
+      [124, 30, 16, 9],
+      [84, 14, 24, 5],
+    ]),
+  [PatternName.Verifyng]: () => rosette(PRODUCT_BANDS[ProductId.Verifyng]),
+  [PatternName.ProductTwo]: () => rosette(PRODUCT_BANDS[ProductId.AppTwo]),
+  [PatternName.ProductThree]: () => rosette(PRODUCT_BANDS[ProductId.AppThree]),
   [PatternName.WaveBand]: waveBand,
   [PatternName.TangleToOrder]: tangleToOrder,
 };

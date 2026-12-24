@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, SVGProps, TextareaHTMLAttributes } from "react";
-import type { ButtonSize, ButtonVariant, SectionTone } from "../aliases";
+import type { ButtonSize, ButtonVariant, RosetteBands, SectionTone } from "../aliases";
 import type { FormId, PatternName, ProductId, ServiceId, StepId } from "../enums";
-import type { NavLink, Option, Product, Question, Quote, Row, Service, TeamMember } from "./content";
+import type { NavLink, Option, Question, Quote, Row, Service, TeamMember } from "./content";
 
 export interface WithChildren {
   children: ReactNode;
@@ -90,6 +90,8 @@ export interface ClosingSectionProps {
 }
 
 export interface FormSectionProps extends WithChildren {
+  /** Sits under the text, beside the form. */
+  aside?: ReactNode;
   id: string;
   title: string;
   text: string;
@@ -101,10 +103,6 @@ export interface QuoteBandProps {
 
 export interface ProductDotProps {
   color: string;
-}
-
-export interface ProductRowProps {
-  product: Product;
 }
 
 export interface ProductIconProps {
@@ -134,4 +132,18 @@ export interface PatternPathProps extends Omit<SVGProps<SVGPathElement>, "d" | "
 export interface LargeRosetteProps extends WithClassName {
   /** Rosettes behind a panel are hidden on narrower windows, so they never run behind words. */
   hideOnPhone?: boolean;
+}
+
+export interface LiveRosetteProps extends WithClassName {
+  /** The shapes it can take. Keep the array itself constant between renders. */
+  patterns: readonly RosetteBands[];
+  /** Which shape to show. It morphs when this changes. */
+  active?: number;
+  lineWidth?: number;
+}
+
+export interface RosetteRenderer {
+  setActive: (index: number) => void;
+  setPaused: (paused: boolean) => void;
+  destroy: () => void;
 }
